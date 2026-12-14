@@ -1,0 +1,15 @@
+<%= turbo_stream_from @lesson %>
+
+<section class="card lesson-detail">
+  <%= render "lessons/workspace", lesson: @lesson, active_language: @active_language %>
+
+  <div class="lesson-actions">
+    <%= link_to "Create Another Lesson", new_lesson_path, class: "btn btn-primary" %>
+    <%= link_to "Back to Home", root_path, class: "btn btn-secondary" %>
+    <%= button_to "Delete Lesson",
+                  lesson_path(@lesson),
+                  method: :delete,
+                  class: "btn btn-danger",
+                  form: { data: { turbo_confirm: "Delete this lesson, its detected objects, and any saved words from it?" } } %>
+  </div>
+</section>

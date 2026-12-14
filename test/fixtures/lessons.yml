@@ -1,0 +1,7 @@
+one:
+  target_language: ja
+  status: pending
+
+two:
+  target_language: ml
+  status: completed

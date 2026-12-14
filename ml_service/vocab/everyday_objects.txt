@@ -1,0 +1,339 @@
+# Kitchen Appliances & Products
+kettle
+toaster
+blender
+microwave
+refrigerator
+oven
+stove
+rice cooker
+coffee maker
+dishwasher
+sink
+cup
+mug
+glass
+wine glass
+bottle
+plate
+bowl
+spoon
+fork
+knife
+chopsticks
+cutting board
+frying pan
+pot
+ladle
+whisk
+teapot
+thermos
+jar
+can
+napkin
+
+# Food Items & Drinks
+bread
+sandwich
+burger
+pizza
+pasta
+rice
+noodles
+egg
+cheese
+cake
+cookie
+ice cream
+chocolate
+donut
+salad
+soup
+coffee
+tea
+milk
+juice
+
+# Fruits & Vegetables
+apple
+banana
+orange
+lemon
+mango
+strawberry
+grapes
+watermelon
+pineapple
+pear
+peach
+cherry
+avocado
+tomato
+potato
+carrot
+onion
+garlic
+broccoli
+cucumber
+corn
+
+# Animals
+dog
+cat
+bird
+horse
+cow
+sheep
+goat
+pig
+elephant
+lion
+tiger
+bear
+monkey
+rabbit
+deer
+squirrel
+duck
+chicken
+eagle
+owl
+frog
+snake
+turtle
+
+# Insects & Small Creatures
+butterfly
+bee
+ant
+beetle
+dragonfly
+ladybug
+spider
+mosquito
+grasshopper
+caterpillar
+
+# Marine & Aquatic Beings
+fish
+shark
+whale
+dolphin
+octopus
+crab
+lobster
+shrimp
+jellyfish
+seahorse
+starfish
+seal
+penguin
+
+# Nature & Parts of Plants
+tree
+flower
+leaf
+branch
+tree trunk
+root
+stem
+petal
+seed
+grass
+bush
+potted plant
+cactus
+mushroom
+rock
+mountain
+river
+lake
+ocean
+waterfall
+
+# Weather & Sky
+sun
+moon
+star
+cloud
+rainbow
+lightning
+snowflake
+
+# Furniture & Home
+chair
+armchair
+stool
+bench
+sofa
+dining table
+coffee table
+desk
+bed
+bookshelf
+cabinet
+drawer
+wardrobe
+lamp
+ceiling fan
+curtain
+rug
+pillow
+cushion
+blanket
+mirror
+clock
+vase
+trash can
+window
+door
+
+# Electronics, Electric Things & Machines
+television
+remote
+laptop
+desktop computer
+computer monitor
+keyboard
+mouse
+tablet
+cell phone
+headphones
+earbuds
+speaker
+microphone
+charger
+power bank
+extension cord
+light bulb
+light switch
+router
+camera
+printer
+projector
+washing machine
+vacuum cleaner
+iron
+hair dryer
+air conditioner
+sewing machine
+electric drill
+wrench
+hammer
+screwdriver
+gear
+robot
+tractor
+crane
+bicycle
+motorcycle
+car
+bus
+train
+airplane
+
+# Stationery & Study Materials
+book
+textbook
+notebook
+dictionary
+magazine
+newspaper
+pen
+pencil
+marker
+highlighter
+eraser
+pencil sharpener
+ruler
+scissors
+stapler
+glue stick
+adhesive tape
+paper clip
+folder
+binder
+globe
+microscope
+telescope
+calculator
+whiteboard
+blackboard
+
+# Clothing & Footwear
+shirt
+t-shirt
+jacket
+coat
+sweater
+dress
+skirt
+pants
+jeans
+shorts
+socks
+hat
+cap
+scarf
+tie
+belt
+gloves
+shoe
+sneaker
+boot
+sandal
+slipper
+
+# Ornaments, Jewelry & Accessories
+ring
+necklace
+bracelet
+earring
+watch
+glasses
+sunglasses
+handbag
+backpack
+wallet
+suitcase
+umbrella
+key
+ornament
+trophy
+candle
+
+# Buildings & Constructions
+house
+building
+skyscraper
+bridge
+tower
+castle
+temple
+church
+mosque
+school
+lighthouse
+tent
+fence
+stairs
+
+# Biological Diagrams, Organs & Body Parts
+heart
+brain
+lungs
+stomach
+liver
+kidney
+skeleton
+skull
+bone
+tooth
+eye
+ear
+nose
+mouth
+hand
+foot
+cell
+dna helix

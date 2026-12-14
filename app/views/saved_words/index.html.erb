@@ -1,0 +1,72 @@
+<section class="card">
+  <div class="lesson-header">
+    <div>
+      <h1>Saved Vocabulary</h1>
+      <p class="muted">Review words you saved from your image lessons.</p>
+    </div>
+    <%= link_to "New Lesson", new_lesson_path, class: "btn btn-primary" %>
+  </div>
+
+  <% if @saved_words.any? %>
+    <div class="saved-grid" data-controller="speech">
+      <p class="muted speech-status" data-speech-target="status" hidden></p>
+
+      <% @saved_words.each do |saved_word| %>
+        <% translation = saved_word.translation %>
+        <% detected_object = translation.detected_object %>
+        <article class="vocab-card saved-card">
+          <div class="vocab-card-header">
+            <div>
+              <span class="badge badge-processing"><%= translation.language_name %></span>
+              <div class="vocab-word"><%= translation.translated_text %></div>
+              <% if translation.transliteration.present? %>
+                <div class="vocab-romanization"><%= translation.transliteration %></div>
+              <% end %>
+            </div>
+            <% if detected_object.lesson.image.attached? %>
+              <%= link_to lesson_path(detected_object.lesson, language: translation.language_code) do %>
+                <%= image_tag detected_object.lesson.image, class: "saved-thumb", alt: detected_object.label %>
+              <% end %>
+            <% end %>
+          </div>
+
+          <ul class="vocab-details">
+            <li><strong>English:</strong> <%= detected_object.label.capitalize %></li>
+            <% if translation.meaning.present? %>
+              <li><strong>Meaning:</strong> <%= translation.meaning %></li>
+            <% end %>
+            <% if translation.ipa.present? %>
+              <li><strong>IPA:</strong> <%= translation.ipa %></li>
+            <% end %>
+            <% if translation.example_sentence.present? %>
+              <li><strong>Example:</strong> <%= translation.example_sentence %></li>
+              <li><strong>Meaning:</strong> <%= translation.example_translation %></li>
+            <% end %>
+            <li>
+              <strong>Reviews:</strong> <%= saved_word.review_count %>
+              <% if saved_word.last_reviewed_at.present? %>
+                <span class="muted">(last reviewed <%= time_ago_in_words(saved_word.last_reviewed_at) %> ago)</span>
+              <% end %>
+            </li>
+          </ul>
+
+          <div class="lesson-actions">
+            <button type="button"
+                    class="btn btn-secondary btn-sm"
+                    data-text="<%= translation.translated_text %>"
+                    data-lang="<%= translation.language_code %>"
+                    data-action="click->speech#speak">
+              Listen
+            </button>
+            <%= button_to "Mark Reviewed", review_saved_word_path(saved_word), method: :patch, class: "btn btn-primary btn-sm" %>
+            <%= button_to "Remove", saved_word_path(saved_word), method: :delete, class: "btn btn-secondary btn-sm" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="muted">
+      You have not saved any vocabulary words yet. Open a lesson and click <strong>Save Vocabulary</strong> on any detected object.
+    </p>
+  <% end %>
+</section>

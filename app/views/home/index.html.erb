@@ -1,0 +1,45 @@
+<section class="card hero">
+  <h1>Discover the World Through Images</h1>
+  <p>
+    Upload or capture a photo, detect everyday objects with machine learning,
+    and learn their names across <%= @supported_languages.size %> languages.
+  </p>
+
+  <div class="hero-actions">
+    <%= link_to "Create a New Lesson", new_lesson_path, class: "btn btn-primary" %>
+  </div>
+
+  <p class="muted">
+    Supported languages: <%= @supported_languages.join(", ") %>
+  </p>
+</section>
+
+<% if @recent_lessons.any? %>
+  <section class="recent-lessons">
+    <h2>Saved Lessons</h2>
+    <div class="lesson-grid">
+      <% @recent_lessons.each do |lesson| %>
+        <article class="card lesson-card">
+          <%= link_to lesson_path(lesson), class: "lesson-card-link" do %>
+            <% if lesson.image.attached? %>
+              <%= image_tag lesson.image, class: "lesson-thumb", alt: "Lesson image" %>
+            <% end %>
+            <div class="lesson-meta">
+              <strong><%= lesson.target_language_name %></strong>
+              <span class="badge badge-<%= lesson.status %>"><%= lesson.status.capitalize %></span>
+            </div>
+          <% end %>
+
+          <div class="lesson-card-actions">
+            <%= link_to "Open", lesson_path(lesson), class: "btn btn-secondary btn-sm" %>
+            <%= button_to "Delete",
+                          lesson_path(lesson),
+                          method: :delete,
+                          class: "btn btn-danger btn-sm",
+                          form: { data: { turbo_confirm: "Delete Lesson ##{lesson.id}?" } } %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  </section>
+<% end %>

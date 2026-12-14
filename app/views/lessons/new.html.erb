@@ -1,0 +1,81 @@
+<section class="card form-card" data-controller="image-capture">
+  <h1>Create a New Lesson</h1>
+  <p>Upload a photo or capture one with your camera, then pick a language to learn.</p>
+
+  <% if @lesson.errors.any? %>
+    <div class="error-box">
+      <h2><%= pluralize(@lesson.errors.count, "error") %> prevented this lesson from being saved:</h2>
+      <ul>
+        <% @lesson.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @lesson, class: "lesson-form" do |form| %>
+    <div class="form-group">
+      <div class="capture-tabs">
+        <button type="button"
+                class="tab-btn is-active"
+                data-image-capture-target="uploadButton"
+                data-action="click->image-capture#pickFile">
+          Upload Image
+        </button>
+        <button type="button"
+                class="tab-btn"
+                data-image-capture-target="cameraButton"
+                data-action="click->image-capture#showCameraMode">
+          Use Camera
+        </button>
+      </div>
+
+      <%= form.file_field :image,
+                          accept: "image/jpeg,image/png,image/webp",
+                          class: "sr-only",
+                          data: {
+                            image_capture_target: "fileInput",
+                            action: "change->image-capture#previewSelectedFile"
+                          } %>
+    </div>
+
+    <div class="camera-panel" data-image-capture-target="cameraPanel" hidden>
+      <div class="error-box" data-image-capture-target="cameraError" hidden></div>
+      <video class="camera-feed" data-image-capture-target="video" autoplay playsinline muted></video>
+      <canvas data-image-capture-target="canvas" hidden></canvas>
+
+      <div class="camera-controls">
+        <button type="button"
+                class="btn btn-primary"
+                data-action="click->image-capture#capturePhoto">
+          Capture Photo
+        </button>
+        <button type="button"
+                class="btn btn-secondary"
+                data-action="click->image-capture#pickFile">
+          Choose File Instead
+        </button>
+      </div>
+    </div>
+
+    <div class="preview-wrapper" data-image-capture-target="previewWrapper" hidden>
+      <p class="muted">
+        Selected image: <strong data-image-capture-target="fileName"></strong>
+      </p>
+      <img class="image-preview" data-image-capture-target="preview" alt="Selected lesson preview">
+    </div>
+
+    <div class="form-group">
+      <%= form.label :target_language, "Target language" %>
+      <%= form.select :target_language, Lesson.language_options, { prompt: "Select a language" }, required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :custom_classes, "Extra objects to look for (optional)" %>
+      <%= form.text_field :custom_classes, placeholder: "e.g., mango, rice cooker, headphones" %>
+      <p class="muted">YOLO-World searches our built-in everyday vocabulary plus any extra words you list here.</p>
+    </div>
+
+    <%= form.submit "Analyze Image", class: "btn btn-primary" %>
+  <% end %>
+</section>

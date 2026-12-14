@@ -35,3 +35,10 @@
 
 
 .kamal/secrets
+
+# Python ML service environment, cache, and downloaded model weights
+ml_service/.venv/
+**/__pycache__/
+*.pyc
+ml_service/*.pt
+ml_service/*.onnx

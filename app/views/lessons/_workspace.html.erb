@@ -1,0 +1,171 @@
+<div id="<%= dom_id(lesson, :workspace) %>">
+  <div class="lesson-header">
+    <div>
+      <h1>Lesson #<%= lesson.id %></h1>
+      <p class="muted">
+        Target language: <strong><%= Lesson::SUPPORTED_LANGUAGES.fetch(active_language, active_language) %></strong>
+      </p>
+    </div>
+    <span class="badge badge-<%= lesson.status %>"><%= lesson.status.capitalize %></span>
+  </div>
+
+  <% if lesson.pending? || lesson.processing? %>
+    <div class="status-banner">
+      <strong>Analyzing your image...</strong>
+      <p class="muted">
+        Detecting objects and generating translations. This page will update automatically when ready.
+      </p>
+    </div>
+  <% end %>
+
+  <% if lesson.failed? && lesson.error_message.present? %>
+    <div class="error-box">
+      <strong>Processing failed:</strong> <%= lesson.error_message %>
+    </div>
+  <% end %>
+
+  <% if lesson.image.attached? %>
+    <div class="explorer" data-controller="lesson-explorer">
+      <div class="image-stage-wrapper">
+        <div class="image-stage">
+          <%= image_tag rails_blob_path(lesson.image, only_path: true),
+                        class: "stage-image",
+                        alt: "Uploaded lesson image" %>
+
+          <% lesson.detected_objects.each_with_index do |object, index| %>
+            <button type="button"
+                    class="bbox-overlay"
+                    style="<%= bounding_box_style(object, index) %>"
+                    data-lesson-explorer-target="box"
+                    data-object-id="<%= object.id %>"
+                    data-action="click->lesson-explorer#select"
+                    title="<%= "#{object.label} (#{object.confidence_percentage}%)" %>">
+              <span class="bbox-label">
+                <%= object.label %> <%= format("%.2f", object.confidence) %>
+              </span>
+            </button>
+          <% end %>
+        </div>
+      </div>
+
+      <% if lesson.completed? && lesson.detected_objects.any? %>
+        <div class="lesson-step">
+          <h2>Identified Objects</h2>
+          <p class="muted">Click any object chip or bounding box above to explore its vocabulary card.</p>
+
+          <div class="object-chips">
+            <% lesson.detected_objects.each_with_index do |object, index| %>
+              <button type="button"
+                      class="chip"
+                      style="--chip-color: <%= bounding_box_color(index) %>;"
+                      data-lesson-explorer-target="chip"
+                      data-object-id="<%= object.id %>"
+                      data-action="click->lesson-explorer#select">
+                <%= object.label.capitalize %>
+                <span class="chip-score"><%= object.confidence_percentage %>%</span>
+              </button>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="lesson-step">
+          <div class="language-bar">
+            <h2>Vocabulary Card</h2>
+
+            <%= form_with url: translate_lesson_path(lesson), method: :post, class: "language-switcher" do %>
+              <label for="switch_target_language">Language:</label>
+              <%= select_tag :target_language,
+                             options_for_select(Lesson.language_options, active_language),
+                             id: "switch_target_language",
+                             onchange: "this.form.requestSubmit()" %>
+              <%= submit_tag "Translate", class: "btn btn-secondary" %>
+            <% end %>
+          </div>
+
+          <div data-controller="speech">
+            <p class="muted speech-status" data-speech-target="status" hidden></p>
+
+            <% lesson.detected_objects.each do |object| %>
+              <% translation = object.translation_for(active_language) %>
+              <article class="vocab-card"
+                       data-lesson-explorer-target="card"
+                       data-object-id="<%= object.id %>"
+                       hidden>
+                <% if translation %>
+                  <div class="vocab-card-header">
+                    <div>
+                      <div class="vocab-word"><%= translation.translated_text %></div>
+                      <% if translation.transliteration.present? %>
+                        <div class="vocab-romanization"><%= translation.transliteration %></div>
+                      <% end %>
+                    </div>
+
+                    <div class="vocab-save">
+                      <% if translation.saved? %>
+                        <%= link_to "Saved in Vocabulary", saved_words_path, class: "badge badge-completed" %>
+                        <%= button_to "Remove", saved_word_path(translation.saved_word), method: :delete, class: "btn btn-secondary btn-sm" %>
+                      <% else %>
+                        <%= button_to "Save Vocabulary",
+                                      saved_words_path(translation_id: translation.id),
+                                      method: :post,
+                                      class: "btn btn-primary" %>
+                      <% end %>
+                    </div>
+                  </div>
+
+                  <ul class="vocab-details">
+                    <li><strong>English:</strong> <%= object.label.capitalize %></li>
+                    <% if translation.meaning.present? %>
+                      <li><strong>Meaning:</strong> <%= translation.meaning %></li>
+                    <% end %>
+                    <li>
+                      <strong>Pronunciation:</strong>
+                      <%= [ translation.transliteration, translation.ipa ].compact.join(" • ").presence || "Same as written form" %>
+                    </li>
+                    <li>
+                      <strong>Audio:</strong>
+                      <button type="button"
+                              class="btn btn-secondary btn-sm"
+                              data-text="<%= translation.translated_text %>"
+                              data-lang="<%= translation.language_code %>"
+                              data-action="click->speech#speak">
+                        Listen to word
+                      </button>
+                      <% if translation.example_sentence.present? %>
+                        <button type="button"
+                                class="btn btn-secondary btn-sm"
+                                data-text="<%= translation.example_sentence %>"
+                                data-lang="<%= translation.language_code %>"
+                                data-action="click->speech#speak">
+                          Listen to sentence
+                        </button>
+                      <% end %>
+                    </li>
+                    <% if translation.example_sentence.present? %>
+                      <li><strong>Example sentence:</strong> <%= translation.example_sentence %></li>
+                    <% end %>
+                    <% if translation.example_translation.present? %>
+                      <li><strong>English:</strong> <%= translation.example_translation %></li>
+                    <% end %>
+                  </ul>
+                <% else %>
+                  <p class="muted">
+                    No translation generated yet for <strong><%= object.label %></strong> in
+                    <%= Lesson::SUPPORTED_LANGUAGES.fetch(active_language, active_language) %>.
+                    Use the language selector above to translate.
+                  </p>
+                <% end %>
+              </article>
+            <% end %>
+          </div>
+        </div>
+      <% elsif lesson.completed? %>
+        <div class="lesson-step">
+          <p class="muted">
+            No objects passed the confidence threshold in this image. Try a clearer photo or add custom object names.
+          </p>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
