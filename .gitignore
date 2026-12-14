@@ -42,3 +42,4 @@ ml_service/.venv/
 *.pyc
 ml_service/*.pt
 ml_service/*.onnx
+/weights/
